@@ -1,0 +1,5 @@
+{
+  "name": "우리반 시간표 알리미 (Class Timetable Notifier)",
+  "description": "초등학생을 위한 귀여운 시간표 알림 및 음성 안내 서비스",
+  "requestFramePermissions": []
+}

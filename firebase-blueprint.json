@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Schedule": {
+      "title": "Schedule",
+      "description": "Daily timetable for a class",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date", "description": "YYYY-MM-DD" },
+        "classId": { "type": "string" },
+        "activities": {
+          "type": "array",
+          "items": { "$ref": "Activity" }
+        },
+        "grid": {
+          "type": "object",
+          "description": "Day -> SlotIndex -> ActivityTitle"
+        },
+        "slotTimes": {
+          "type": "object",
+          "description": "SlotIndex -> { start, end }"
+        },
+        "colors": {
+          "type": "object",
+          "description": "Day-SlotIndex -> ColorHex"
+        },
+        "teacherId": { "type": "string" },
+        "emergency": {
+          "type": "object",
+          "properties": {
+            "active": { "type": "boolean" },
+            "message": { "type": "string" },
+            "updatedAt": { "type": "string", "format": "date-time" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["date", "classId", "activities"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "A single lesson or break period",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "startTime": { "type": "string", "description": "HH:mm" },
+        "endTime": { "type": "string", "description": "HH:mm" },
+        "voiceText": { "type": "string" },
+        "color": { "type": "string" },
+        "icon": { "type": "string" },
+        "order": { "type": "number" },
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["id", "title", "startTime", "endTime"]
+    }
+  },
+  "firestore": {
+    "/classes/{classId}/schedules/{date}": {
+      "schema": "Schedule",
+      "description": "Daily schedules for specific classes"
+    }
+  }
+}
